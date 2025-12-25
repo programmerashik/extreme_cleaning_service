@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Cleaning</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 0 auto;
+      color: #333;
+      background: #FFFFFF;
+      font-weight: bold;
+    }
+
+    #man {
+      width: 100px;
+      height: 100px;
+      border: 2px solid #ffffff;
+      border-radius: 100%;
+      margin-left: 40%;
+    }
+
+    #man img {
+      width: 100%;
+      border-radius: 100%;
+    }
+
+    #bookingForm {
+      border: 2px solid #000;
+      padding: 30px;
+      border-radius: 20px;
+      background-color: #f2f2ef;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    .section {
+      border-bottom: 1px solid #eee;
+      padding-bottom: 15px;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .option-group {
+      margin-left: 15px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 0px;
+    }
+
+    table td {
+      padding: 8px;
+      border: 1px solid #ddd;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    .price {
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+      margin: 20px 0;
+      color: #2c3e50;
+    }
+
+    button {
+      background-color: #5F3B20;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      width: 100%;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #7a4f2e;
+    }
+
+    .property-option {
+      cursor: pointer;
+    }
+
+    .property-option.selected {
+      font-weight: bold;
+    }
+
+    .checkmark {
+      float: right;
+    }
+
+    .book {
+      background-color: #5F3B20;
+      color: #fff;
+      border-radius: 30px;
+      padding: 10px;
+      margin-bottom: 20px;
+    }
+
+    .inline-group {
+      display: flex;
+      gap: 20px;
+    }
+
+    .inline-section {
+      flex: 1;
+    }
+
+    @media (max-width: 600px) {
+      .inline-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="man"><img src="logo.png" alt="Company Logo"></div>
+  <h1 class="book">Book a Cleaning</h1>
+
+  <form id="bookingForm">
+    <!-- SERVICE MODE SECTION -->
+    <div class="section">
+      <div class="section-title">SERVICE MODE</div>
+      <div class="option-group">
+        <div class="option">
+          <input type="radio" id="fixedPrice" name="serviceMode" value="Fixed Price (Per Room)" checked data-price="0">
+          <label for="fixedPrice">Fixed Price (Per Room)</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="hourlyBased" name="serviceMode" value="Hourly Based" data-price="25">
+          <label for="hourlyBased">Hourly Based (€25/hour)</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- PACKAGE TYPE SECTION -->
+    <div class="section">
+      <div class="section-title">PACKAGE TYPE</div>
+      <div class="option-group">
+        <div class="option">
+          <input type="radio" id="clientTools" name="packageType" value="Client Provides Tools (Basic)" data-price="0">
+          <label for="clientTools">Client Provides Tools (Basic)</label>
+        </div>
+        <div class="option">
+          <input type="radio" id="weBringTools" name="packageType" value="We Bring Tools (Standard)" checked
+            data-price="20">
+          <label for="weBringTools">We Bring Tools (Standard) +€20</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROPERTY DETAILS SECTION -->
+    <div class="section">
+      <div class="section-title">PROPERTY DETAILS</div>
+      <table>
+        <tr class="property-option" data-value="Studio / 1 Bedroom" data-price="50">
+          <td>Studio / 1 Bedroom</td>
+          <td class="checkmark">✓</td>
+        </tr>
+        <tr class="property-option" data-value="2 Bedrooms" data-price="70">
+          <td>2 Bedrooms</td>
+          <td class="checkmark"></td>
+        </tr>
+        <tr class="property-option" data-value="3+ Bedrooms" data-price="90">
+          <td>3+ Bedrooms</td>
+          <td class="checkmark"></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- BATHROOM & ADD-ONS SECTION -->
+    <div class="inline-group">
+      <div class="inline-section">
+        <div class="section-title">Bathroom Cleaning</div>
+        <div class="option-group">
+          <div class="option">
+            <input type="radio" id="bathroomYes" name="bathroom" value="Yes (charges apply)" checked data-price="15">
+            <label for="bathroomYes">Yes (+€15)</label>
+          </div>
+          <div class="option">
+            <input type="radio" id="bathroomNo" name="bathroom" value="No" data-price="0">
+            <label for="bathroomNo">No</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="inline-section">
+        <div class="section-title">ADD-ONS</div>
+        <div class="option-group">
+          <div class="option">
+            <input type="checkbox" id="fridgeClean" name="addons" value="Fridge Clean (€10)" data-price="10">
+            <label for="fridgeClean">Fridge Clean (+€10)</label>
+          </div>
+          <div class="option">
+            <input type="checkbox" id="ovenClean" name="addons" value="Oven Clean (€10)" data-price="10">
+            <label for="ovenClean">Oven Clean (+€10)</label>
+          </div>
+          <div class="option">
+            <input type="checkbox" id="windowClean" name="addons" value="Window Clean (€15)" data-price="15">
+            <label for="windowClean">Window Clean (+€15)</label>
+          </div>
+          <div class="option">
+            <input type="checkbox" id="deepClean" name="addons" value="Deep Clean (€15)" data-price="15">
+            <label for="deepClean">Deep Clean (+€15)</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHEDULE SECTION -->
+    <div class="section">
+      <div class="section-title">SCHEDULE</div>
+      <select id="dateTime" name="dateTime" required>
+        <option value="">Select Time Slot...</option>
+        <option value="Morning (9AM-12PM)">Morning (9AM-12PM)</option>
+        <option value="Afternoon (1PM-5PM)">Afternoon (1PM-5PM)</option>
+        <option value="Evening (6PM-9PM)">Evening (6PM-9PM)</option>
+      </select>
+
+      <input type="text" id="address" name="address" placeholder="Full Address" required>
+      <textarea id="extraComment" name="extraComment" placeholder="Any special instructions or comments..."
+        rows="3"></textarea>
+    </div>
+
+    <!-- CONTACT INFORMATION SECTION -->
+    <div class="section">
+      <div class="section-title">CONTACT INFORMATION</div>
+      <input type="text" id="name" name="name" placeholder="Your Name" required>
+      <input type="tel" id="phone" name="phone" placeholder="Phone Number" required>
+      <input type="email" id="email" name="email" placeholder="Email Address" required>
+    </div>
+
+    <div class="price" id="estimatedPrice">ESTIMATED PRICE €85</div>
+
+    <button type="submit">Confirm Booking</button>
+  </form>
+
+  <script>
+    // Price calculation variables
+    let basePrice = 30;
+    let bathroomPrice = 15;
+    let packagePrice = 20;
+    let serviceModePrice = 0;
+    let addonsPrice = 0;
+    let hourlyRate = 25;
+    let isHourly = false;
+
+    // DOM elements
+    const estimatedPriceElement = document.getElementById('estimatedPrice');
+    const hourlyBasedRadio = document.getElementById('hourlyBased');
+    const fixedPriceRadio = document.getElementById('fixedPrice');
+
+    // Property type selection
+    const propertyOptions = document.querySelectorAll('.property-option');
+    let selectedProperty = "Studio / 1 Bedroom";
+
+    propertyOptions.forEach(option => {
+      option.addEventListener('click', function () {
+        // Remove checkmark from all options
+        propertyOptions.forEach(opt => {
+          opt.querySelector('.checkmark').textContent = '';
+          opt.classList.remove('selected');
+        });
+
+        // Add checkmark to selected option
+        this.querySelector('.checkmark').textContent = '✓';
+        this.classList.add('selected');
+        selectedProperty = this.getAttribute('data-value');
+        basePrice = parseInt(this.getAttribute('data-price'));
+        updatePrice();
+      });
+    });
+
+    // Initialize first option as selected
+    propertyOptions[0].classList.add('selected');
+
+    // Bathroom selection
+    document.querySelectorAll('input[name="bathroom"]').forEach(radio => {
+      radio.addEventListener('change', function () {
+        bathroomPrice = parseInt(this.getAttribute('data-price'));
+        updatePrice();
+      });
+    });
+
+    // Add-ons selection
+    document.querySelectorAll('input[name="addons"]').forEach(checkbox => {
+      checkbox.addEventListener('change', function () {
+        updatePrice();
+      });
+    });
+
+    // Service mode selection
+    document.querySelectorAll('input[name="serviceMode"]').forEach(radio => {
+      radio.addEventListener('change', function () {
+        serviceModePrice = parseInt(this.getAttribute('data-price'));
+        isHourly = this.id === 'hourlyBased';
+        updatePrice();
+      });
+    });
+
+    // Package type selection
+    document.querySelectorAll('input[name="packageType"]').forEach(radio => {
+      radio.addEventListener('change', function () {
+        packagePrice = parseInt(this.getAttribute('data-price'));
+        updatePrice();
+      });
+    });
+
+    // Function to update the price
+    function updatePrice() {
+      // Reset addons price
+      addonsPrice = 0;
+
+      // Calculate addons price
+      document.querySelectorAll('input[name="addons"]:checked').forEach(checkbox => {
+        addonsPrice += parseInt(checkbox.getAttribute('data-price'));
+      });
+
+      // Calculate total price
+      let totalPrice;
+      if (isHourly) {
+        // Hourly rate calculation with minimum 1 hour
+        const hourlyMinimum = hourlyRate;
+        const additionalCharges = bathroomPrice + packagePrice + addonsPrice;
+        totalPrice = hourlyMinimum + additionalCharges;
+
+        estimatedPriceElement.textContent = `ESTIMATED PRICE €${totalPrice} (€${hourlyRate}/hour + €${additionalCharges} additional charges)`;
+      } else {
+        // Fixed price calculation
+        totalPrice = basePrice + bathroomPrice + packagePrice + addonsPrice;
+        estimatedPriceElement.textContent = `ESTIMATED PRICE €${totalPrice}`;
+      }
+    }
+
+    // Form submission
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Get form values
+      const serviceMode = document.querySelector('input[name="serviceMode"]:checked').value;
+      const packageType = document.querySelector('input[name="packageType"]:checked').value;
+      const bathroom = document.querySelector('input[name="bathroom"]:checked').value;
+
+      // Get selected add-ons
+      const addons = [];
+      document.querySelectorAll('input[name="addons"]:checked').forEach(checkbox => {
+        addons.push(checkbox.value);
+      });
+
+      const dateTime = document.getElementById('dateTime').value;
+      const address = document.getElementById('address').value;
+      const extraComment = document.getElementById('extraComment').value;
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const email = document.getElementById('email').value;
+
+      // Calculate final price
+      let finalPrice;
+      let priceMessage;
+      let additionalCharges = bathroomPrice + packagePrice + addonsPrice;
+
+      if (isHourly) {
+        finalPrice = hourlyRate + additionalCharges;
+        priceMessage = `Hourly Rate: €${hourlyRate}/hour (minimum 1 hour)\n`;
+        priceMessage += `Additional Charges: €${additionalCharges}\n`;
+        priceMessage += `Estimated Total: €${finalPrice}`;
+      } else {
+        finalPrice = basePrice + additionalCharges;
+        priceMessage = `Total Price: €${finalPrice}`;
+      }
+
+      // Create WhatsApp message
+      let message = `*New Cleaning Booking Request*\n\n`;
+      message += `*Service Mode:* ${serviceMode}\n`;
+      message += `*Package Type:* ${packageType}\n`;
+      message += `*Property Type:* ${selectedProperty}\n`;
+      message += `*Bathroom Cleaning:* ${bathroom}\n`;
+      message += `*Add-ons:* ${addons.join(', ') || 'None'}\n`;
+      message += `*Preferred Time:* ${dateTime}\n`;
+      message += `*Address:* ${address}\n`;
+      message += `*Special Instructions:* ${extraComment || 'None'}\n\n`;
+      message += `*Client Information*\n`;
+      message += `Name: ${name}\n`;
+      message += `Phone: ${phone}\n`;
+      message += `Email: ${email}\n\n`;
+      message += `*${priceMessage}*`;
+
+      // Encode message for URL
+      const encodedMessage = encodeURIComponent(message);
+
+      // Send to WhatsApp
+      window.open(`https://wa.me/35796578274?text=${encodedMessage}`, '_blank');
+
+      // Send data to Google Sheets
+      sendToGoogleSheets({
+        serviceMode,
+        packageType,
+        propertyType: selectedProperty,
+        bathroom,
+        addons: addons.join(', ') || 'None',
+        dateTime,
+        address,
+        extraComment,
+        name,
+        phone,
+        email,
+        priceDetails: priceMessage,
+        totalPrice: finalPrice,
+        timestamp: new Date().toLocaleString()
+      });
+    });
+
+    // Function to send data to Google Sheets
+    async function sendToGoogleSheets(formData) {
+      const scriptURL = 'https://script.google.com/macros/s/AKfycbxdccwqq3bxYthconTlGlzvqF9PT8R_FYF4FdO4A4eyRNzqJhlA36mklWRDIT8YyrePuQ/exec';
+
+      try {
+        const response = await fetch(scriptURL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData),
+          redirect: 'follow'
+        });
+        
+
+        // রেস্পন্স হ্যান্ডলিং
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        if (result.status === "success") {
+          console.log('Data saved:', result);
+          return true;
+        } else {
+          console.error('Server error:', result.message);
+          alert('Server error: ' + result.message);
+          return false;
+        }
+      } catch (error) {
+        console.error('Network/request error:', error);
+        alert('Submission failed: ' + error.message);
+        return false;
+      }
+    }
+
+    // ফর্ম সাবমিট হ্যান্ডলার
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+
+      const formData = {
+        serviceMode: document.querySelector('input[name="serviceMode"]:checked').value,
+        packageType: document.querySelector('input[name="packageType"]:checked').value,
+        propertyType: selectedProperty, // আপনার সিলেক্টেড প্রপার্টি
+        bathroom: document.querySelector('input[name="bathroom"]:checked').value,
+        addons: Array.from(document.querySelectorAll('input[name="addons"]:checked')).map(el => el.value).join(', '),
+        dateTime: document.getElementById('dateTime').value,
+        address: document.getElementById('address').value,
+        extraComment: document.getElementById('extraComment').value,
+        name: document.getElementById('name').value,
+        phone: document.getElementById('phone').value,
+        email: document.getElementById('email').value,
+        priceDetails: document.getElementById('estimatedPrice').textContent,
+        totalPrice: document.getElementById('estimatedPrice').textContent.match(/\d+/)[0]
+      };
+
+      const success = await sendToGoogleSheets(formData);
+      if (success) {
+        // WhatsApp এ পাঠান
+        sendToWhatsApp(formData);
+      }
+    }
+  </script>
+</body>
+
+</html>
